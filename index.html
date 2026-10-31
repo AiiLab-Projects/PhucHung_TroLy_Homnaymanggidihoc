@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hôm nay mang gì đi học?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-icon">🎒</span>
+          <div>
+            <p class="eyebrow">Trợ lý cá nhân</p>
+            <h1>Hôm nay mang gì đi học?</h1>
+          </div>
+        </div>
+      </header>
+
+      <main class="panel">
+        <section class="input-card">
+          <div class="form-grid">
+            <label>
+              <span>Thời tiết</span>
+              <select id="weather">
+                <option value="sunny">Nắng đẹp</option>
+                <option value="rainy">Mưa</option>
+                <option value="cloudy">Ám mây</option>
+                <option value="cool">Lạnh / mát</option>
+                <option value="hot">Nóng bức</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Nhiệt độ</span>
+              <input id="temperature" type="number" min="10" max="40" value="28" />
+            </label>
+
+            <label>
+              <span>Buổi học</span>
+              <select id="schedule">
+                <option value="study">Học lý thuyết</option>
+                <option value="lab">Thực hành / Lab</option>
+                <option value="sport">Thể dục / Đá banh</option>
+                <option value="project">Làm dự án</option>
+                <option value="exam">Thi / kiểm tra</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Hoạt động thêm</span>
+              <select id="activity">
+                <option value="normal">Bình thường</option>
+                <option value="travel">Đi lại dài</option>
+                <option value="outdoor">Ngoài trời</option>
+                <option value="longday">Ngày học dài</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <label class="check-wrap">
+              <input id="hasLaptop" type="checkbox" checked />
+              <span>Có laptop</span>
+            </label>
+            <label class="check-wrap">
+              <input id="hasWater" type="checkbox" checked />
+              <span>Mang nước</span>
+            </label>
+            <label class="check-wrap">
+              <input id="needLunch" type="checkbox" />
+              <span>Cần mang đồ ăn</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="suggestBtn" class="primary-btn">Gợi ý cho tôi</button>
+            <button id="randomBtn" class="secondary-btn" type="button">Gợi ý ngẫu nhiên</button>
+          </div>
+        </section>
+
+        <section class="result-card">
+          <div class="result-header">
+            <div>
+              <p class="eyebrow">Kết quả</p>
+              <h2>Checklist tối ưu</h2>
+            </div>
+            <span id="moodBadge" class="mood-badge">✅ Dễ chịu</span>
+          </div>
+
+          <ul id="recommendations" class="recommendations"></ul>
+
+          <div class="tips-box">
+            <h3>Mẹo nhỏ</h3>
+            <p id="tipText">Mang đúng đồ sẽ giúp bạn bớt mệt và luôn sẵn sàng cho tiết học.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
