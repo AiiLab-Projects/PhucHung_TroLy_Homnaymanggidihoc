@@ -27,6 +27,56 @@ const scheduleProfiles = {
   exam: ['Máy tính nếu được phép', 'Bút viết dự phòng', 'Thẻ học sinh', 'Nước uống'],
 };
 
+const subjectProfiles = {
+  math: { label: 'Toán', icon: '📐', items: ['Sách giáo khoa Toán', 'Vở Toán', 'Thước kẻ, compa, êke', 'Máy tính cầm tay'] },
+  literature: { label: 'Ngữ văn', icon: '📖', items: ['Sách giáo khoa Ngữ văn', 'Vở soạn văn', 'Bút mực / bút bi'] },
+  english: { label: 'Tiếng Anh', icon: '🔤', items: ['Sách giáo khoa Tiếng Anh', 'Vở từ vựng', 'Sổ tay ngữ pháp'] },
+  physics: { label: 'Vật lý', icon: '⚡', items: ['Sách giáo khoa Vật lý', 'Vở Vật lý', 'Máy tính cầm tay', 'Thước kẻ'] },
+  chemistry: { label: 'Hóa học', icon: '🧪', items: ['Sách giáo khoa Hóa học', 'Bảng tuần hoàn', 'Máy tính cầm tay'] },
+  biology: { label: 'Sinh học', icon: '🧬', items: ['Sách giáo khoa Sinh học', 'Vở Sinh học', 'Bút màu / bút chì'] },
+  history: { label: 'Lịch sử', icon: '🏛️', items: ['Sách giáo khoa Lịch sử', 'Vở Lịch sử', 'Tập bản đồ / lược đồ'] },
+  geography: { label: 'Địa lý', icon: '🌏', items: ['Sách giáo khoa Địa lý', 'Tập bản đồ Địa lý', 'Bút chì màu'] },
+  it: { label: 'Tin học', icon: '💻', items: ['Sách giáo khoa Tin học', 'USB', 'Laptop nếu cần'] },
+  civic: { label: 'GDCD', icon: '⚖️', items: ['Sách giáo khoa GDCD', 'Vở GDCD'] },
+  pe: { label: 'Thể dục', icon: '🏃', items: ['Quần áo thể dục', 'Giày thể thao', 'Chai nước', 'Khăn lau mồ hôi'] },
+  art: { label: 'Mỹ thuật', icon: '🎨', items: ['Vở / giấy vẽ', 'Bút chì, tẩy', 'Màu vẽ / bút màu', 'Thước kẻ'] },
+  music: { label: 'Âm nhạc', icon: '🎵', items: ['Sách giáo khoa Âm nhạc', 'Vở nhạc', 'Nhạc cụ (sáo, recorder) nếu cần'] },
+};
+
+const subjectChips = document.getElementById('subjectChips');
+const subjectList = document.getElementById('subjectList');
+
+subjectChips.innerHTML = Object.entries(subjectProfiles)
+  .map(
+    ([key, subject]) => `
+      <label class="check-wrap">
+        <input type="checkbox" class="subject-check" value="${key}" />
+        <span>${subject.icon} ${subject.label}</span>
+      </label>`
+  )
+  .join('');
+
+const subjectChecks = [...subjectChips.querySelectorAll('.subject-check')];
+
+function renderSubjects() {
+  const selected = subjectChecks.filter((box) => box.checked).map((box) => subjectProfiles[box.value]);
+
+  if (selected.length === 0) {
+    subjectList.innerHTML = '<li class="subject-empty">Chưa chọn môn nào. Hãy chọn môn học hôm nay ở bên trái.</li>';
+    return;
+  }
+
+  subjectList.innerHTML = selected
+    .map(
+      (subject) => `
+        <li>
+          <strong>${subject.icon} ${subject.label}</strong>
+          <span>${subject.items.join(' • ')}</span>
+        </li>`
+    )
+    .join('');
+}
+
 function randomFrom(items) {
   return items[Math.floor(Math.random() * items.length)];
 }
@@ -114,6 +164,8 @@ function buildRecommendations() {
   };
 
   tipText.textContent = tips[weather];
+
+  renderSubjects();
 }
 
 function randomizePreset() {
@@ -129,9 +181,20 @@ function randomizePreset() {
   hasWater.checked = true;
   needLunch.checked = Math.random() > 0.5;
 
+  subjectChecks.forEach((box) => {
+    box.checked = false;
+  });
+  [...subjectChecks]
+    .sort(() => Math.random() - 0.5)
+    .slice(0, Math.floor(Math.random() * 3) + 3)
+    .forEach((box) => {
+      box.checked = true;
+    });
+
   buildRecommendations();
 }
 
+subjectChecks.forEach((box) => box.addEventListener('change', renderSubjects));
 suggestBtn.addEventListener('click', buildRecommendations);
 randomBtn.addEventListener('click', randomizePreset);
 
